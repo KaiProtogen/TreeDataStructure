@@ -1,6 +1,6 @@
 /*
 Steven Stack
-2/28/2026
+3/14/2026
 Purpose: Reading a list of people from a file and then writing the list to a new file.
 
 This code is provided to give you a

@@ -17,12 +17,20 @@ class Person implements Comparable<Person>{
 		this.weight = p.weight;
 	}
 	
+	public String getName(){
+		return name;
+	}
+	
 	public double getHeight(){
 		return height;
 	}
 	
 	public double getWeight(){
 		return weight;
+	}
+	
+	public void setName(String name){
+		this.name = name;
 	}
 	
 	public void setHeight(double height){
@@ -54,6 +62,6 @@ class Person implements Comparable<Person>{
 	// The name variable in the Person object passed to the method is compared and returned.
 	@Override
 	public int compareTo(Person p){
-		return this.name.compareTo(p.name);
+		return this.name.compareTo(p.getName());
 	}
 }
