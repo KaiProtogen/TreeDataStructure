@@ -1,5 +1,5 @@
 /*
-
+Steven Stack
 3/14/2026
 Purpose: Reading a list of people from a file and then writing the list to a new file.
 */
@@ -25,6 +25,10 @@ public class SortedTreeSet implements SortedTreeSetInterface{
 		return false;
 	}
 	
+	public void setParent(SortedTreeSet parent){
+		this.parent = parent;
+	}
+	
 	public SortedTreeSet getParent(){
 		return parent;
 	}
@@ -35,7 +39,7 @@ public class SortedTreeSet implements SortedTreeSetInterface{
 	}
 	
 	public void setLeft(SortedTreeSet left){
-		left = this.left;
+		this.left = left;
 	}
 	
 	public SortedTreeSet getLeft(){
@@ -48,35 +52,44 @@ public class SortedTreeSet implements SortedTreeSetInterface{
 	}
 	
 	public void setRight(SortedTreeSet right){
-		right = this.right;
+		this.right = right;
 	}
 	
 	public SortedTreeSet getRight(){
 		return right;
 	}
 
+	// Checks if value is null and sets it equal to p.
+	// Otherwise, it passes the current SortedTreeSet, p, and null to the insert method.
 	public void add(Person p){
 		if(value == null)value = p;
-		else{insert(this, p);}
+		else{insert(this, p, null);}
 	}
 	
-	private SortedTreeSet insert(SortedTreeSet current, Person p){
+	// Inserts the current SortedTreeSet object into the tree.
+	private SortedTreeSet insert(SortedTreeSet current, Person p, SortedTreeSet parent){
+		// If current is null, p is added to a SortedTreeSet and then it is set to be the root.
 		if (current == null) {
 			current = new SortedTreeSet(p);
+			current.setParent(parent);
 			return current;
 		}
 
-		if(p.compareTo(current.value) < 0)current.left = insert(current.left, p);
-		else if(p.compareTo(current.value) > 0)current.right = insert(current.right, p);
+		// p is compared to current's value.
+		// If it is less than 0, the method is called again with current's left node being set.
+		// If it is greater than 0, the method is called again with current's right node being set.
+		if(p.compareTo(current.value) < 0)current.setLeft(insert(current.getLeft(), p, current));
+		else if(p.compareTo(current.value) > 0)current.setRight(insert(current.getRight(), p, current));
 		return current;
 	}
 	
+	// The current node is added to a string with both its left and right nodes.
 	private String printBranch(SortedTreeSet current) {
 		String result = "";
 		if (current != null){
-			result += printBranch(current.left);
+			result += printBranch(current.getLeft());
 			result += current.value;
-			result += printBranch(current.right);
+			result += printBranch(current.getRight());
 		}
 		return result;
 	}

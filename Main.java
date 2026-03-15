@@ -39,22 +39,18 @@ import java.util.ArrayList;
 public class Main{
 	public static void main(String[] args) throws IOException{
 		// fileReader is intialized to the file inputted by the user.
-		// FileWriter is also used to set up writing to both required files.
+		// FileWriter is also used to set up writing to the required file.
 		try{
 			File readFile = new File(args[0]);
 			Scanner fileReader = null;
 			fileReader = new Scanner(readFile);
 			fileReader.nextLine();
-			File listOrdered = new File("hr_ordered_set_output.txt");
-			File listImperial = new File("hr_imperial_set_output.txt");
+			File listOrdered = new File("hr_ordered_tree_set_output.txt");
 			FileWriter writeFileOrdered = new FileWriter(listOrdered);
-			FileWriter writeFileImperial = new FileWriter(listImperial);
 			
 			// fileReader reads through each line and separates it into three variables.
-			// The variables are then added into a Person object which is then copied
-			// to be put in both Imperial and Ordered separately without conflicting.
-			PersonOrderedSet fullListOrdered = new PersonOrderedSet();
-			PersonImperialSet fullListImperial = new PersonImperialSet();
+			// The variables are then added into a Person object.
+			SortedTreeSet fullListOrdered = new SortedTreeSet();
 			while(fileReader.hasNextLine()){
 				String personName = fileReader.next();
 				double personHeight = fileReader.nextDouble();
@@ -62,28 +58,19 @@ public class Main{
 				
 				Person personStorage = new Person(personName, personHeight, personWeight);
 				fullListOrdered.add(personStorage);
-				Person personStorageCopy = new Person(personStorage);
-				fullListImperial.add(personStorageCopy);
 			}
 			
-			// Both files are written to with their specified headers and values.
+			// The file is written to with its specified header and values.
 			String orderedHeader = String.format("%-7s %-15s %s", "Name", "Height (cm)", "Weight (kg)\n");
 			writeFileOrdered.write(orderedHeader);
 			writeFileOrdered.write(fullListOrdered.toString());
-			String imperialHeader = String.format("%-7s %-15s %s", "Name", "Height (in)", "Weight (lb)\n");
-			writeFileImperial.write(imperialHeader);
-			writeFileImperial.write(fullListImperial.toString());
 			
-			// Both lists are printed in the console after being written to their files.
+			// The list is printed in the console after being written to its file.
 			System.out.printf("%-7s %-15s %s", "Name", "Height (cm)", "Weight (kg)\n");
 			System.out.println(fullListOrdered);
 			
-			System.out.printf("%-7s %-15s %s", "Name", "Height (in)", "Weight (lb)\n");
-			System.out.println(fullListImperial);
-			
 			fileReader.close();
 			writeFileOrdered.close();
-			writeFileImperial.close();
 		}
 		catch(IOException e){
 			System.out.println("error IO exception: "+e.getMessage());

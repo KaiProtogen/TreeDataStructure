@@ -1,4 +1,0 @@
-Name	Height (cm)		Weight (kg)
-John	200				4
-Peter	99				9
-Gary	400				8
